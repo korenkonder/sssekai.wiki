@@ -88,3 +88,4 @@ NOTE: Assets flagged with * can be imported by [sssekai_blender_io](https://gith
 |live_pv/model/stage_decoration|*Stage decoration models (of course). Per-PV. Can be queried by `mvdata`|
 |live_pv/model/music_item|*PV Props. Bone weights are missing for some reason.|
 |model3d/model/stage_object|*PV Props, again. With the same aforementioned issues.|
+|live_pv/timeline/...|*Animation data for character, stage objects, camera, and more.|
