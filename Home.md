@@ -1,6 +1,6 @@
 # Getting the assets
 The game loads its assets on-demand. 
-However, you can use `abcache` to download *everything* at once, instead of extracting it from your own device.
+However, you can use `abcache` to download selected assets offline, instead of extracting it from your own device.
 ### Notes:
 - You'll need the game's **version number** (i.e. `3.6.0`) and its **app hash** (i.e. for `3.6.0`, 5e9fea31-2613-bd13-1723-9fe15156bd66) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~45GB for `3.6.0`). Make sure enough is reserved since there's no free space checks in the script
@@ -26,16 +26,31 @@ python dump_android_pjsk_appHash.py pjsk_360.apk
 7558547e-4753-6ebd-03ff-168494c32769 production_ios
 ```
 ### Downloading the assets
-- Caches the game data into `D:\Sekai`
-  ```powershell
-  sssekai abcache --cache-dir D:\Sekai
-  ```
-- Download game data from a specific version into `D:\Sekai`
-  ```powershell
-  sssekai abcache --cache-dir D:\Sekai --platform android --version "3.5.0" --appHash "5e9fea31-2613-bd13-1723-9fe15156bd66"
-  ```
+**NOTE:** Please read the latest `sssekai abcache -h` help text before continuing on.
+#### Updating the metadata cache
+- AbCache by itself doesn't store (nor check) the downloaded bundles themselves. Only the asset metadata is stored.
+- This is needed, however, to download and resolve asset dependencies on demand. Which is not unlike how the game handles this itself.
+- Example: Updating and saving the metadata cache to <your user home folder>/.sssekai/abcache.db
+```bash
+sssekai abcache --db ~/.sssekai/abcache.db
+```
+#### Using AbCache to download bundle files
+The metadata cache *may* be updated everytime. In practice, however, it's advised to load the previously cached metadata to avoid extra data/time cost.
+- To load the previously cachced data, you can specify `--no-update` to skip the metadata download process.
+- You can specify where to store the downloaded data with `--download-dir`
+- Example: Downloading all available game assets, using a pre-cached metadata set
+```bash
+sssekai abcache --db ~/.sssekai/abcache.db --no-update --download-dir ~/.sssekai/bundles/
+````
+In most cases you probably only want a subset of the game's files. You can filter which bundles to download with `--download-filter`, which **takes a regex** as its input
+- In this case, the bundles themselves may require *other* bundles (i.e. dependencies) as well. To automatically resolve this issue, use `--download-ensure-deps`, which would download them alongside the selected ones.
+- Example: Download all v2 PV models for character 31 (25-ji Miku), including the dependencies
+```bash
+sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*characterv2/.*/31.* --download-ensure-deps --download-dir ~/.sssekai/bundles
+```
+The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2022.3.21.f1` otherwise).
 # Using the assets
-**NOTE:** Please read the latest `sssekai -h` help text before continuing on.
+**NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
 ## Spine2D Related Files
 NOTE: You'll need Spine2D SDK 4.x to load these.
 |Path|Purpose (Assumed)|
@@ -60,13 +75,12 @@ OSS Viewers exist for this format. For example:
 NOTE: [Cubism's Live2D edtior comes with a viewer](https://www.live2d.com/en/cubism/download/editor/) which you can use to view these things
 |Path|Purpose (Assumed)|
 |-|-|
-|live2d/model|[Cubism Live2D](https://www.live2d.com/) model files. Can be extracted with `live2dextract`|
-|live2d/motion|Animation files for the models. Again, Can be extracted with `live2dextract`|
+|live2d/model|[Cubism Live2D](https://www.live2d.com/) model files. Can be extracted with `sssekai live2dextract`|
+|live2d/motion|Animation files for the models. Again, Can be extracted with `sssekai live2dextract`|
 ## 3D Assets
 NOTE: Assets flagged with * can be imported by [sssekai_blender_io](https://github.com/mos9527/sssekai_blender_io) into [Blender](https://www.blender.org/)
 |Path|Purpose (Assumed)|
 |-|-|
-|live_pv/mvdata|Metadata for the PVs. You can query them by name/id with `mvdata`|
 |live_pv/model|3D Assets for real-time rendered PVs|
 |live_pv/model/character|*Character models|
 |live_pv/model/characterv2|*Also character models. (w/ *slightly more modern* NPR techniques e.g. SDF Face shadows, eye specular and so on)|
