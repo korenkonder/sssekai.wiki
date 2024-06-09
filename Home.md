@@ -2,28 +2,28 @@
 The game loads its assets on-demand. 
 However, you can use `abcache` to download selected assets offline, instead of extracting it from your own device.
 ### Notes:
+- As of 06.09.2024, **only** the **latest** version pair can function.
 - You'll need the game's **version number** (i.e. `3.6.0`) and its **app hash** (i.e. for `3.6.0`, 5e9fea31-2613-bd13-1723-9fe15156bd66) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~45GB for `3.6.0`). Make sure enough is reserved since there's no free space checks in the script
 ### Game Versions And Their Hashes
 - This table will probably remain not up-to-date and/or incomplete. PRs are welcome for additions.
+- The platform does not seem to matter for now. (e.g. `ios` or `android`)
 
-|platform|version|appHash|
-|-|-|-|
-|android|3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
-|ios|3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
-|android|3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
-|ios|3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
+|version|appHash|
+|-|-|
+|3.6.5|c5e69328-dcfd-fa80-8ec2-b478ed0719d0|
+|3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
+|3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
 #### Bonus: How to extract appHash from the Android releases
 - Acquire the game's APK file.
 - Run [dump_android_pjsk_appHash.py](https://github.com/mos9527/sssekai/blob/main/sssekai/scripts/dump_android_pjsk_appHash.py) on it. For example:
 ```bash
-python dump_android_pjsk_appHash.py pjsk_360.apk
+python dump_android_pjsk_appHash.py pjsk_365.apk
 ```
 - Which prints
 ```
-7558547e-4753-6ebd-03ff-168494c32769 production_android
-7558547e-4753-6ebd-03ff-168494c32769 production_android
-7558547e-4753-6ebd-03ff-168494c32769 production_ios
+c5e69328-dcfd-fa80-8ec2-b478ed0719d0 production_android
+c5e69328-dcfd-fa80-8ec2-b478ed0719d0 production_ios
 ```
 ### Downloading the assets
 **NOTE:** Please read the latest `sssekai abcache -h` help text before continuing on.
