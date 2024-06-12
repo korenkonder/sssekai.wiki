@@ -32,11 +32,14 @@ c5e69328-dcfd-fa80-8ec2-b478ed0719d0 production_ios
 - This is needed, however, to download and resolve asset dependencies on demand. Which is not unlike how the game handles this itself.
 - Example: Updating and saving the metadata cache to <your user home folder>/.sssekai/abcache.db
 ```bash
-sssekai abcache --db ~/.sssekai/abcache.db
+sssekai abcache --db ~/.sssekai/abcache.db --app-version 3.6.5 --app-appHash c5e69328-dcfd-fa80-8ec2-b478ed0719d0
 ```
+- Note that `--app-version` and `--app-appHash` are **required** when (and only when) updating the cache index. (i.e. not loading from an existing one)
+- Loading from a existing cache index (which contains these values) supercedes these arguments
+
 #### Using AbCache to download bundle files
 The metadata cache *may* be updated everytime. In practice, however, it's advised to load the previously cached metadata to avoid extra data/time cost.
-- To load the previously cachced data, you can specify `--no-update` to skip the metadata download process.
+- To load the previously cachced data, you can specify `--no-update` to skip the update process.
 - You can specify where to store the downloaded data with `--download-dir`
 - Example: Downloading all available game assets, using a pre-cached metadata set
 ```bash
