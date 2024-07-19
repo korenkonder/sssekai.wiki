@@ -11,6 +11,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 |version|appHash|
 |-|-|
+|3.7.0|7558547e-4753-6ebd-03ff-168494c32769|
 |3.6.5|c5e69328-dcfd-fa80-8ec2-b478ed0719d0|
 |3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
 |3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
