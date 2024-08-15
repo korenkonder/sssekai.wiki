@@ -11,20 +11,30 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 |version|appHash|
 |-|-|
+|3.8.0|6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2|
 |3.7.0|7558547e-4753-6ebd-03ff-168494c32769|
 |3.6.5|c5e69328-dcfd-fa80-8ec2-b478ed0719d0|
 |3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
 |3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
 #### Bonus: How to extract appHash from the Android releases
-- Acquire the game's APK file.
-- Run [dump_android_pjsk_appHash.py](https://github.com/mos9527/sssekai/blob/main/sssekai/scripts/dump_android_pjsk_appHash.py) on it. For example:
+With [dump_android_pjsk_appHash.py](https://github.com/mos9527/sssekai/blob/main/sssekai/scripts/dump_android_pjsk_appHash.py) you can automatically determine the game's version and `appHash`. 
+- With a pre-exisiting game package
 ```bash
-python dump_android_pjsk_appHash.py pjsk_365.apk
+$ python .\dump_android_pjsk_appHash.py -s 380.xapk
+Package Type: STAMP_TYPE_DISTRIBUTION_APK
+Version: 3.8.0
+6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
+6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
 ```
-- Which prints
-```
-c5e69328-dcfd-fa80-8ec2-b478ed0719d0 production_android
-c5e69328-dcfd-fa80-8ec2-b478ed0719d0 production_ios
+- Download the latest package online w/o writing it to disk
+```bash
+$ python .\dump_android_pjsk_appHash.py -f
+Fetching latest game package from APKPure.
+Downloading 160566896/160566896
+Package Type: STAMP_TYPE_DISTRIBUTION_APK
+Version: 3.8.0
+6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
+6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
 ```
 ### Downloading the assets
 **NOTE:** Please read the latest `sssekai abcache -h` help text before continuing on.
