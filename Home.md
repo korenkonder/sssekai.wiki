@@ -18,6 +18,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 |3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
 #### Bonus: How to extract appHash from the Android releases
 With [dump_android_pjsk_appHash.py](https://github.com/mos9527/sssekai/blob/main/sssekai/scripts/dump_android_pjsk_appHash.py) you can automatically determine the game's version and `appHash`. 
+You don't need any other dependencies besides `requests` to run this script.
 - With a pre-exisiting game package
 ```bash
 $ python .\dump_android_pjsk_appHash.py -s 380.xapk
