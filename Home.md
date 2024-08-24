@@ -67,6 +67,13 @@ sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*chara
 The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2022.3.21.f1` otherwise).
 # Using the assets
 **NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
+## Streaming Live Files
+A functional parser/converter is available as `rla2json` command, you can use it to convert these files to a human-readable JSON format.
+- Please take a look [here](https://github.com/mos9527/sssekai/blob/main/sssekai/fmt/rla.py) if you're interested in helping with the implementation.
+
+|Path|Purpose (Assumed)|
+|-|-|
+|streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc.|
 ## Spine2D Related Files
 NOTE: You'll need Spine2D SDK 4.x to load these.
 |Path|Purpose (Assumed)|
@@ -105,3 +112,4 @@ NOTE: Assets flagged with * can be imported by [sssekai_blender_io](https://gith
 |live_pv/model/music_item|*PV Props. Bone weights are missing for some reason.|
 |model3d/model/stage_object|*PV Props, again. With the same aforementioned issues.|
 |live_pv/timeline/...|*Animation data for character, stage objects, camera, and more.|
+|streaming_live/archive|[WIP] Streaming Live (Virtual Live) recording archives. Not supported by `sssekai_blender_io` yet.|
