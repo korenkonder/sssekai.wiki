@@ -73,7 +73,7 @@ A functional parser/converter is available as `rla2json` command, you can use it
 
 |Path|Purpose (Assumed)|
 |-|-|
-|streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc.|
+|streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc. See `3D Assets` for more info.|
 ## Spine2D Related Files
 NOTE: You'll need Spine2D SDK 4.x to load these.
 |Path|Purpose (Assumed)|
@@ -112,4 +112,4 @@ NOTE: Assets flagged with * can be imported by [sssekai_blender_io](https://gith
 |live_pv/model/music_item|*PV Props. Bone weights are missing for some reason.|
 |model3d/model/stage_object|*PV Props, again. With the same aforementioned issues.|
 |live_pv/timeline/...|*Animation data for character, stage objects, camera, and more.|
-|streaming_live/archive|[WIP] Streaming Live (Virtual Live) recording archives. Not supported by `sssekai_blender_io` yet.|
+|streaming_live/archive|*Streaming Live (Virtual Live) recording archives, contains character motion data & shapekey expressions, and more.|
