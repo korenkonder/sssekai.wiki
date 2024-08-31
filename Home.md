@@ -22,7 +22,7 @@ With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically det
 You don't need any other dependencies besides `requests` and `UnityPy` to run this script.
 - With a pre-exisiting game package (APK/XAPK supported)
 ```bash
-$ python .\dump_android_pjsk_appHash.py -s 380.xapk
+$ python -m sssekai apphash -s 380.xapk
 Package Type: STAMP_TYPE_DISTRIBUTION_APK
 Version: 3.8.0
 6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
@@ -30,7 +30,7 @@ Version: 3.8.0
 ```
 - Download the latest package online w/o writing it to disk
 ```bash
-$ python .\dump_android_pjsk_appHash.py -f
+$ python -m sssekai apphash
 Fetching latest game package from APKPure.
 Downloading 160566896/160566896
 Package Type: STAMP_TYPE_DISTRIBUTION_APK
