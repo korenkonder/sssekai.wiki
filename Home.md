@@ -64,7 +64,7 @@ In most cases you probably only want a subset of the game's files. You can filte
 ```bash
 sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*characterv2/.*/31.* --download-ensure-deps --download-dir ~/.sssekai/bundles
 ```
-The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2022.3.21.f1` otherwise).
+The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2020.3.21.f1` otherwise).
 # Using the assets
 **NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
 ## Streaming Live Files
