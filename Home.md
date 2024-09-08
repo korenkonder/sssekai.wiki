@@ -68,9 +68,21 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 # Using the assets
 **NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
 ## Streaming Live Files
-A functional parser/converter is available as `rla2json` command, you can use it to convert these files to a human-readable JSON format.
-- Please take a look [here](https://github.com/mos9527/sssekai/blob/main/sssekai/fmt/rla.py) if you're interested in helping with the implementation.
-
+A functional parser/converter is available as `rla2json` command. Please take a look [here](https://github.com/mos9527/sssekai/blob/main/sssekai/fmt/rla.py) if you're interested in helping with the implementation.
+The parser processes `streamling_live` bundles, or ZIP archives containing `sekai.rlh` `sekai_xx_xxxxxx.rla`... files.
+- Convert all RLA packets into seperate JSON files
+```bash
+sssekai rla2json streaming_live/archive/1st_live_vbs-1 streaming_live/archive/1st_live_vbs-1_src
+```
+- Dump audio data (in CriWare HCA segments/frames) into seperate files
+```bash
+sssekai rla2json streaming_live/archive/1st_live_vbs-1 streaming_live/archive/1st_live_vbs-1_hca
+```
+**NOTE:** The resultant files may be further decoded with [sssekai_streaming_hca_decoder](https://github.com/mos9527/sssekai_streaming_hca_decoder) into WAV format. Once you have it installed:
+```bash
+sssekai_streaming_hca_decoder streaming_live/archive/1st_live_vbs-1_src streaming_live/archive/1st_live_vbs-1_wav
+```
+You will find WAV files (44100Hz, 1ch, 128kbps) in `1st_live_vbs-1_wav`
 |Path|Purpose (Assumed)|
 |-|-|
 |streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc. See `3D Assets` for more info.|
