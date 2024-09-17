@@ -1,10 +1,22 @@
-# Getting the assets
+# Preface
+
+**DISCLAIMER:**   This project (`sssekai`) **is not** a tool that one should use to generate profit, or to hurt the original IP by **leaking, or redistributing the game's otherwise protected assets in unprotected/source form**.
+
+- With **any** asset you'd generate with the plugin, make sure their usage qualifies as Fair Use.
+- And make sure the right entites are credited for your (derivative) work. This plugin (or me, for that matter) doesn't have to be one of them.
+
+And as always, [update your installation](https://github.com/mos9527/sssekai?tab=readme-ov-file#installation) and read the latest help text (`sssekai -h`) before moving on.
+
+## Getting the assets
+
 The game loads its assets on-demand. 
+
 However, you can use `abcache` to download selected assets offline, instead of extracting it from your own device.
+
 ### Notes:
-- As of 06.09.2024, **only** the **latest** version pair can function.
-- You'll need the game's **version number** (i.e. `3.6.0`) and its **app hash** (i.e. for `3.6.0`, 5e9fea31-2613-bd13-1723-9fe15156bd66) to download the assets. See the table below for details.
-- The files may take up *a lot* of storage space (e.g. it's ~45GB for `3.6.0`). Make sure enough is reserved since there's no free space checks in the script
+- As of 2024/09/17, **only** the **latest** version pair can function.
+- You'll need the game's **version number** (i.e. `3.8.1`) and its **app hash** (i.e. for `3.8.1`, `3f8a6157-fe09-d1f9-1ff4-4e4f251c6b5c`) to download the assets. See the table below for details.
+- The files may take up *a lot* of storage space (e.g. it's ~70GB for `3.8.1`). Make sure enough is reserved since there's no free space checks in the script
 ### Game Versions And Their Hashes
 - This table will probably remain not up-to-date and/or incomplete. PRs are welcome for additions.
 - The platform does not seem to matter for now. (e.g. `ios` or `android`)
@@ -20,7 +32,6 @@ However, you can use `abcache` to download selected assets offline, instead of e
 #### Bonus: How to extract appHash from the Android releases
 With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash`. 
 
-You don't need any other dependencies besides `requests` and `UnityPy` to run this script.
 - With a pre-exisiting game package (APK/XAPK supported)
 ```bash
 $ python -m sssekai apphash -s 380.xapk
@@ -46,7 +57,7 @@ Version: 3.8.0
 - This is needed, however, to download and resolve asset dependencies on demand. Which is not unlike how the game handles this itself.
 - Example: Updating and saving the metadata cache to <your user home folder>/.sssekai/abcache.db
 ```bash
-sssekai abcache --db ~/.sssekai/abcache.db --app-version 3.6.5 --app-appHash c5e69328-dcfd-fa80-8ec2-b478ed0719d0
+sssekai abcache --db ~/.sssekai/abcache.db --app-version ... --app-appHash ...
 ```
 - Note that `--app-version` and `--app-appHash` are **required** when (and only when) updating the cache index. (i.e. not loading from an existing one)
 - Loading from a existing cache index (which contains these values) supercedes these arguments
