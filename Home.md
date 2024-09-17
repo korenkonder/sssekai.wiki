@@ -81,9 +81,9 @@ sssekai rla2json streaming_live/archive/1st_live_vbs-1 streaming_live/archive/1s
 ```
 **NOTE:** The resultant files may be further decoded with [sssekai_streaming_hca_decoder](https://github.com/mos9527/sssekai_streaming_hca_decoder) into WAV format. Once you have it installed:
 ```bash
-sssekai_streaming_hca_decoder streaming_live/archive/1st_live_vbs-1_src streaming_live/archive/1st_live_vbs-1_wav
+sssekai_streaming_hca_decoder streaming_live/archive/1st_live_vbs-1_src streaming_live/archive/1st_live_vbs-1.wav
 ```
-You will find WAV files (44100Hz, 1ch, 128kbps) in `1st_live_vbs-1_wav`
+You will find a single, large WAV file (44100Hz, 1ch, 128kbps) located at `streaming_live/archive/1st_live_vbs-1.wav`
 |Path|Purpose (Assumed)|
 |-|-|
 |streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc. See `3D Assets` for more info.|
