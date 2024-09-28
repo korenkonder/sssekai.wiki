@@ -1,9 +1,9 @@
 # Preface
 
-**DISCLAIMER:**   This project (`sssekai`) **is not** a tool that one should use to generate profit, or to hurt the original IP by **leaking, or redistributing the game's otherwise protected assets in unprotected/source form**.
+**DISCLAIMER:** **DO NOT** use this tool to generate profit, or to hurt the original IP by **leaking, or redistributing the game's otherwise protected assets in unprotected/source form**.
 
-- With **any** asset you'd generate with the plugin, make sure their usage qualifies as Fair Use.
-- And make sure the right entites are credited for your (derivative) work. This plugin (or me, for that matter) doesn't have to be one of them.
+- With **any** asset you'd generate with the tool, make sure their usage qualifies as Fair Use.
+- And make sure the right entites are credited for your (derivative) work. This plugin (or its creator) doesn't have to be one of them.
 
 And as always, [update your installation](https://github.com/mos9527/sssekai?tab=readme-ov-file#installation) and read the latest help text (`sssekai -h`) before moving on.
 
