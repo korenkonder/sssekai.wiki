@@ -1,9 +1,10 @@
 # Preface
 
-**DISCLAIMER:** **DO NOT** use this tool to generate profit, or to hurt the original IP by **leaking, or redistributing the game's otherwise protected assets in unprotected/source form**.
+**DISCLAIMER**: This tool is not to be used for commercial purposes, nor for redistributing or exposing the original game’s protected assets in any form that violates intellectual property laws.
 
-- With **any** asset you'd generate with the tool, make sure their usage qualifies as Fair Use.
-- And make sure the right entites are credited for your (derivative) work. This plugin (or its creator) doesn't have to be one of them.
+Ensure any content created using this tool complies with applicable copyright laws in your region.
+
+Properly credit the original creators for any derivative work. This tool and its creator assume no responsibility for misuse or infringement.
 
 And as always, [update your installation](https://github.com/mos9527/sssekai?tab=readme-ov-file#installation) and read the latest help text (`sssekai -h`) before moving on.
 
