@@ -80,6 +80,8 @@ sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*chara
 ```
 The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2020.3.21.f1` otherwise).
 ## Using the assets
+**NOTE:** Unless otherwise specified, the scripts provided by this repo has been tested thoroughly (see [tests](https://github.com/mos9527/sssekai/tree/main/tests)).
+
 **NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
 ### Streaming Live Files
 A functional parser/converter is available as `rla2json` command. Please take a look [here](https://github.com/mos9527/sssekai/blob/main/sssekai/fmt/rla.py) if you're interested in helping with the implementation.
