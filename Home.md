@@ -93,6 +93,7 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 | <3.0.0                                  | 2020.3.21f1   |
 | >=3.0.0                                 | 2022.3.21f1   |
 
+- Another heuristic for determining Unity version is whether the game has recieved the [new UI update](https://speakerdeck.com/cyberagentdevelopers/puroziekutosekai-karahurusutezi-feat-chu-yin-miku-uiquan-mian-riniyuarunodui-ying-shi-li-tosorewozhi-etatasukuhuosutimunoshao-jie-cagc2024) or not. If it has - try `2022.3.21f1`
 - In `sssekai`, you can specify the Unity version to use with `sssekai --unity-version ... <rest of your command>`
   - This is defaulted to `2022.3.21f1` otherwise.
 
