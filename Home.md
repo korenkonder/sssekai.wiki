@@ -15,25 +15,25 @@ The game loads its assets on-demand.
 However, you can use `abcache` to download selected assets offline, instead of extracting it from your own device.
 
 ## Notes
-- As of 2024/09/17, **only** the **latest** version pair can function.
-- You'll need the game's **version number** (i.e. `3.8.1`) and its **app hash** (i.e. for `3.8.1`, `3f8a6157-fe09-d1f9-1ff4-4e4f251c6b5c`) to download the assets. See the table below for details.
+- **ATTENTION**: **Only** the **latest** version information would allow you to access the game's asset repository.
+- You'll need the game's **version number** (i.e. `4.1.0`),  **region** (i.e. `jp`) and its **app hash** (i.e. for `jp, 4.1.0` it's `cbda2f12-c804-4163-5e11-3148631f9ab0`) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~70GB for `3.8.1`). Make sure enough is reserved since there's no free space checks in the script
-## Game Versions And Their Hashes
-- This table will probably remain not up-to-date and/or incomplete. PRs are welcome for additions.
-- The platform does not seem to matter for now. (e.g. `ios` or `android`)
+## Game Versions, Regions And Their Hashes
+- **ATTENTION**: These values could be out-of-date. It's advised that you'd pull these values yourself. 
+  - This is explained in the next section.
 
-|version|appHash|
-|-|-|
-|4.0.5|2179da72-9de5-23a6-f388-9e5835098ce1|
-|4.0.0|46a895b6-1adf-d443-faeb-4b12cd35305f|
-|3.8.1|3f8a6157-fe09-d1f9-1ff4-4e4f251c6b5c|
-|3.8.0|6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2|
-|3.7.0|7558547e-4753-6ebd-03ff-168494c32769|
-|3.6.5|c5e69328-dcfd-fa80-8ec2-b478ed0719d0|
-|3.6.0|7558547e-4753-6ebd-03ff-168494c32769|
-|3.5.0|5e9fea31-2613-bd13-1723-9fe15156bd66|
+- The platform (i.e. `ios` or `android`) is omitted since the values for them are the same. 
+- As stated earlier, only the **latest** (as the wiki is updated) values are stored here. 
+
+|region|version|appHash|
+|-|-|-|
+|jp|4.0.5|2179da72-9de5-23a6-f388-9e5835098ce1|
+|en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
+|tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
+|kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
+
 ### Bonus: How to extract appHash from the Android releases
-With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash`. 
+With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash` from an **Android** distribution of the game's binary, from any region. (i.e. `JP,EN,TW,KR`, *and possibly `CN` in the near future?*)
 
 - With a pre-exisiting game package (APK/XAPK supported)
 ```bash
@@ -43,7 +43,7 @@ Version: 3.8.0
 6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
 6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
 ```
-- Download the latest package online w/o writing it to disk
+- Download the latest package (for **JP** only) online w/o writing it to disk
 ```bash
 $ python -m sssekai apphash
 Fetching latest game package from APKPure.
@@ -54,15 +54,18 @@ Version: 3.8.0
 6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
 ```
 ## Downloading the assets
-**NOTE:** Please read the latest `sssekai abcache -h` help text before continuing on.
+**NOTE:** Please read the latest `sssekai abcache -h` help text before moving on.
+
 ### Updating the metadata cache
-- AbCache by itself doesn't store (nor check) the downloaded bundles themselves. Only the asset metadata is stored.
-- This is needed, however, to download and resolve asset dependencies on demand. Which is not unlike how the game handles this itself.
+- **ATTENTION:** It's advised to perform the cache index update when `sssekai` is updated itself. **DO NOT** use others' cache index, **ALWAYS** prepare it on your own machine!
+- AbCache by itself doesn't store (nor check) the downloaded bundles themselves. Only the asset *index* is stored.
+  - https://github.com/mos9527/sssekai/issues/9 explains one of the motivations.
+- This is also needed to download and resolve asset dependencies on demand, which is not unlike how the game handles this itself.
 - Example: Updating and saving the metadata cache to <your user home folder>/.sssekai/abcache.db
 ```bash
-sssekai abcache --db ~/.sssekai/abcache.db --app-version ... --app-appHash ...
+sssekai abcache --db ~/.sssekai/abcache.db  --app-region ... --app-version ... --app-appHash ...
 ```
-- Note that `--app-version` and `--app-appHash` are **required** when (and only when) updating the cache index. (i.e. not loading from an existing one)
+- Note that `--app-region`, `--app-version` and `--app-appHash` are **required** when (and only when) updating the cache index. (i.e. not loading from an existing one)
 - Loading from a existing cache index (which contains these values) supercedes these arguments
 
 ### Using AbCache to download bundle files
@@ -79,23 +82,44 @@ In most cases you probably only want a subset of the game's files. You can filte
 ```bash
 sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*characterv2/.*/31.* --download-ensure-deps --download-dir ~/.sssekai/bundles
 ```
-The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  (i.e. AssetStudio), while specifying the Unity version to use. (`2022.3.21f1` since 3.6.0 and onwards, `2020.3.21.f1` otherwise).
-## Using the assets
-**NOTE:** Unless otherwise specified, the scripts provided by this repo has been tested thoroughly (see [tests](https://github.com/mos9527/sssekai/tree/main/tests)).
+The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  
 
-**NOTE:** Please read the latest `sssekai <script name> -h` help text before continuing on.
-### Streaming Live Files
-A functional parser/converter is available as `rla2json` command. Please take a look [here](https://github.com/mos9527/sssekai/blob/main/sssekai/fmt/rla.py) if you're interested in helping with the implementation.
-The parser processes `streamling_live` bundles, or ZIP archives containing `sekai.rlh` `sekai_xx_xxxxxx.rla`... files.
-- Convert all RLA packets into seperate JSON files
+### Note on Unity Version
+
+- You should specify the Unity version to use since it's stripped from the asset bundles - if you'd load them into other Unity bundle loaders. 
+
+| Game Version (Region,Platform agnostic) | Unity Version |
+| --------------------------------------- | ------------- |
+| <3.6.0                                  | 2020.3.21f1   |
+| >=3.6.0                                 | 2022.3.21f1   |
+
+- In `sssekai`, you can specify the Unity version to use with `sssekai --unity-version ... <rest of your command>`
+  - This is defaulted to `2022.3.21f1` otherwise.
+
+## Using the assets
+
+**ATTENTION:** Ensure the correct Unity version is selected for your bundle files (see section above).
+
+### Streaming Live (RLA) segments
+
+- `sssekai rla2json` converts what are colloquially called "**RLA**" segments into JSON.
+
+- These segments can be found in `streamling_live` bundles, plus the "**Virtual Live**" events (with streamed performance) the JP server hosts from time to time.
+
+- The parser also accepts ZIP archives containing `sekai.rlh` `sekai_xx_xxxxxx.rla`... files - this is useful if you'd captured SSE packets for the said Virtual Live event and want to parse it with the tool.
+
+Usage:
+
+- Convert all RLA packets into separate JSON files
 ```bash
 sssekai rla2json streaming_live/archive/1st_live_vbs-1 streaming_live/archive/1st_live_vbs-1_src
 ```
-- Dump audio data (in CriWare HCA segments/frames) into seperate files
+- Dump audio data (in CriWare HCA segments/frames) into separate frames in binary.
 ```bash
 sssekai rla2json streaming_live/archive/1st_live_vbs-1 streaming_live/archive/1st_live_vbs-1_hca
 ```
-**NOTE:** The resultant files may be further decoded with [sssekai_streaming_hca_decoder](https://github.com/mos9527/sssekai_streaming_hca_decoder) into WAV format. Once you have it installed:
+**NOTE:** The resultant binaries may be further decoded with [sssekai_streaming_hca_decoder](https://github.com/mos9527/sssekai_streaming_hca_decoder) into WAV format. Once you have it installed:
+
 ```bash
 sssekai_streaming_hca_decoder streaming_live/archive/1st_live_vbs-1_src streaming_live/archive/1st_live_vbs-1.wav
 ```
@@ -103,8 +127,12 @@ You will find a single, large WAV file (44100Hz, 1ch, 128kbps) located at `strea
 |Path|Purpose (Assumed)|
 |-|-|
 |streaming_live/archive|Archival bundles for past Virtual Live shows. Contains chat log, character animations (skeletal/blendshape),streamed audio, etc. See `3D Assets` for more info.|
+- To extract the character animations contained in these segments, refer to [sssekai_blender_io](https://github.com/mos9527/sssekai_blender_io) and [its Wiki](https://github.com/mos9527/sssekai_blender_io/wiki#rla-import-panel)
+
 ### Spine2D Related Files
-NOTE: You'll need Spine2D SDK 4.x to load these.
+
+**NOTE:** You'll need Spine2D SDK 4.x to load these.
+
 |Path|Purpose (Assumed)|
 |-|-|
 |area_sd|[Spine2D](https://esotericsoftware.com/) model files Can be extracted with `sssekai spineextract`|
@@ -150,7 +178,7 @@ Master data (hereby referred to as **DB**) is the game's monolithic database for
 - You can download the DB with the following command:
 
 ```bash
-sssekai abcache --app-version ... --app-appHash ... --dump-master-data <directory name>
+sssekai abcache --app-region ... --app-version ... --app-appHash ... --dump-master-data <directory name>
 ```
 
 The files (in JSON format) will be stored in the specified directory, in a structure similar to https://github.com/Sekai-World/sekai-master-db-diff
