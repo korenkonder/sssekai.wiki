@@ -90,8 +90,8 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
 | Game Version (Region,Platform agnostic) | Unity Version |
 | --------------------------------------- | ------------- |
-| <3.6.0                                  | 2020.3.21f1   |
-| >=3.6.0                                 | 2022.3.21f1   |
+| <3.0.0                                  | 2020.3.21f1   |
+| >=3.0.0                                 | 2022.3.21f1   |
 
 - In `sssekai`, you can specify the Unity version to use with `sssekai --unity-version ... <rest of your command>`
   - This is defaulted to `2022.3.21f1` otherwise.
