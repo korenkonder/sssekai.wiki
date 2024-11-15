@@ -27,7 +27,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 |region|version|appHash|
 |-|-|-|
-|jp|4.0.5|2179da72-9de5-23a6-f388-9e5835098ce1|
+|jp|4.1.0|cbda2f12-c804-4163-5e11-3148631f9ab0|
 |en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 |kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
@@ -90,9 +90,10 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
 | Game Version (Region,Platform agnostic) | Unity Version |
 | --------------------------------------- | ------------- |
-| <3.6.0                                  | 2020.3.21f1   |
-| >=3.6.0                                 | 2022.3.21f1   |
+| <3.0.0                                  | 2020.3.21f1   |
+| >=3.0.0                                 | 2022.3.21f1   |
 
+- Another heuristic for determining Unity version is whether the game has recieved the [new UI update](https://speakerdeck.com/cyberagentdevelopers/puroziekutosekai-karahurusutezi-feat-chu-yin-miku-uiquan-mian-riniyuarunodui-ying-shi-li-tosorewozhi-etatasukuhuosutimunoshao-jie-cagc2024) or not. If it has - try `2022.3.21f1`
 - In `sssekai`, you can specify the Unity version to use with `sssekai --unity-version ... <rest of your command>`
   - This is defaulted to `2022.3.21f1` otherwise.
 
