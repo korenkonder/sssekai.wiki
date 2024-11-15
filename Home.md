@@ -130,7 +130,7 @@ if len(sys.argv) != 3:
         "Packages loose SSE packets into an archival format (zip), for use with sssekai and  sssekai_blender_io ONLY"
     )
     print(
-        "       * the packets should be ((decoded)) from base64. comment out line 44 if the data is still in its base64-esque form."
+        "       * the packets should be in its base64-esque form (or accidentally decoded. this script will try the best effort to recover the otherwise corrupted data in this case)"
     )
     print(
         "       * note that the directory should contain only the sse data packets. the hierarchy of the directory is not important."
