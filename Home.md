@@ -185,7 +185,7 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
 ### Streaming Live (RLA) segments
 
-- `sssekai rla2json` converts what are colloquially called "**RLA**" segments into JSON.
+- `sssekai rla2json` converts what are colloquially called "**RLA**,**RTVL**" segments into JSON.
 
 - These segments can be found in `streamling_live` bundles, plus the "**Virtual Live**" events (with streamed performance) the JP server hosts from time to time.
 
