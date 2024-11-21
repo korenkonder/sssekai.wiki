@@ -98,7 +98,7 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
   **ATTENTION:** You'll need a system that supports `libfuse` and `fusepy` natively (e.g. with Linux & macOS). Windows support is not yet implemented by upstream.
 
-  ``sssekai abserve --db <your abcache database file>  --fuse <your AbCache mount point>`
+  `sssekai abserve --db <your abcache database file>  --fuse <your AbCache mount point>`
 
   The mount point will then serve as a regular read-only filesystem. Again, the game files will be decrypted on the fly.
 
