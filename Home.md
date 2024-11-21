@@ -84,16 +84,98 @@ sssekai abcache --no-update --db ~/.sssekai/abcache.db --download-filter .*chara
 ```
 The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g. by folder) directly into Unity bundle loaders  
 
+### Exploring the Cache
+
+`abserve` offers both a simple **Web UI** and **`FUSE` backend implementation** for exploring the assets hierarchy - and downloading them from the respective interfaces directly.
+
+- To use the Web UI
+
+  `sssekai abserve --db <your abcache database file> --host <ip address to listen on> --port <port number to listen on>`
+
+  The Web interface borrowed that from the de-facto `python -m http.server` (i.e. pure HTML and basically not much to look at). Files can be downloaded directly whilst being decrypted on the fly - without caching them to disk first.
+
+- To use the FUSE interface
+
+  **ATTENTION:** You'll need a system that supports `libfuse` and `fusepy` natively (e.g. with Linux & macOS). Windows support is not yet implemented by upstream.
+
+  ``sssekai abserve --db <your abcache database file>  --fuse <your AbCache mount point>`
+
+  The mount point will then serve as a regular read-only filesystem. Again, the game files will be decrypted on the fly.
+
+  ```bash
+  /mnt/abcache » ls -altr
+  total 4
+  drwxr-xr-x 8 root    root       4096 Nov 21 20:46 ..
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 .
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 actionset
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area_image
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area_sd
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 areaitem
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 bonds_honor
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 campaign
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 character
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 character_archive
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 comic
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 crystal_shop
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 custom_profile
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 effect_asset
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 event
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 event_story
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 exchange
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 fix_prefab
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 font
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 gacha
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 home
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 honor
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 honor_frame
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live2d
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live_pv
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 livetalk
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 loginbonus
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 lottery_game
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 mission
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 model3d
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 movie
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 multi_room
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 music
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 paid_virtual_live
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 rank_live
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 rank_match
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 scenario
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 shader
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 share
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 sound
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 stamp
+  -rwxrwxrwx 1 mos9527 mos9527  148411 Nov 21 21:31 stamp_balloon
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 stamp_mission
+  -rwxrwxrwx 1 mos9527 mos9527   55118 Nov 21 21:31 stamp_mission_campaign_home_button_icons
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 story
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 streaming_live
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 temp
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 thumbnail
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 title_screen
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 tutorial
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 ui
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 unit
+  -rwxrwxrwx 1 mos9527 mos9527 4360943 Nov 21 21:31 unit_background
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 unit_story
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 virtual_live
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 virtual_live_booth_shop
+  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 worldmap
+  ```
+
 ### Note on Unity Version
 
 - You should specify the Unity version to use since it's stripped from the asset bundles - if you'd load them into other Unity bundle loaders. 
 
 | Game Version (Region,Platform agnostic) | Unity Version |
 | --------------------------------------- | ------------- |
-| <3.0.0                                  | 2020.3.21f1   |
-| >=3.0.0                                 | 2022.3.21f1   |
+| <3.6.0                                  | 2020.3.21f1   |
+| >=3.6.0                                 | 2022.3.21f1   |
 
-- Another heuristic for determining Unity version is whether the game has recieved the [new UI update](https://speakerdeck.com/cyberagentdevelopers/puroziekutosekai-karahurusutezi-feat-chu-yin-miku-uiquan-mian-riniyuarunodui-ying-shi-li-tosorewozhi-etatasukuhuosutimunoshao-jie-cagc2024) or not. If it has - try `2022.3.21f1`
+- Another heuristic for determining Unity version is whether the game has received the [new UI update](https://speakerdeck.com/cyberagentdevelopers/puroziekutosekai-karahurusutezi-feat-chu-yin-miku-uiquan-mian-riniyuarunodui-ying-shi-li-tosorewozhi-etatasukuhuosutimunoshao-jie-cagc2024) or not. If it has - try `2022.3.21f1`
 - In `sssekai`, you can specify the Unity version to use with `sssekai --unity-version ... <rest of your command>`
   - This is defaulted to `2022.3.21f1` otherwise.
 
