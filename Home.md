@@ -34,24 +34,16 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 ### Bonus: How to extract appHash from the Android releases
 With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash` from an **Android** distribution of the game's binary, from any region. (i.e. `JP,EN,TW,KR`, *and possibly `CN` in the near future?*)
-
+The output (if successful) would be a tuplet containing `[game version] [game region] [game appHash]`, seperated by space.
 - With a pre-exisiting game package (APK/XAPK supported)
 ```bash
-$ python -m sssekai apphash -s 380.xapk
-Package Type: STAMP_TYPE_DISTRIBUTION_APK
-Version: 3.8.0
-6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
-6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
+$ python -m sssekai apphash -s en_310.xapk
+3.1.0 en a892dc93-798e-4007-8d07-54cb13c9500a
 ```
 - Download the latest package (for **JP** only) online w/o writing it to disk
 ```bash
 $ python -m sssekai apphash
-Fetching latest game package from APKPure.
-Downloading 160566896/160566896
-Package Type: STAMP_TYPE_DISTRIBUTION_APK
-Version: 3.8.0
-6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_android
-6a32c1dd-bc3e-69f0-c66e-8dd33e3b1ba2 production_ios
+4.1.1 jp 41fd71f2-f715-bc10-5852-0a9d8542f760
 ```
 ## Downloading the assets
 **NOTE:** Please read the latest `sssekai abcache -h` help text before moving on.
