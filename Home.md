@@ -15,7 +15,7 @@ The game loads its assets on-demand.
 However, you can use `abcache` to download selected assets offline, instead of extracting it from your own device.
 
 ## Notes
-- **ATTENTION**: **Only** the **latest** version information would allow you to access the game's asset repository.
+- **ATTENTION**: **Only** the **latest** version information are **guaranteed** to enable access the game's asset repository. Older ones *may* work, but is not offically supported.
 - You'll need the game's **version number** (i.e. `4.1.0`),  **region** (i.e. `jp`) and its **app hash** (i.e. for `jp, 4.1.0` it's `cbda2f12-c804-4163-5e11-3148631f9ab0`) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~70GB for `3.8.1`). Make sure enough is reserved since there's no free space checks in the script
 ## Game Versions, Regions And Their Hashes
@@ -27,7 +27,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 |region|version|appHash|
 |-|-|-|
-|jp|4.1.0|cbda2f12-c804-4163-5e11-3148631f9ab0|
+|jp|4.1.1|41fd71f2-f715-bc10-5852-0a9d8542f760|
 |en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 |kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
