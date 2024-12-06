@@ -31,7 +31,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 |en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 |kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
-|cn|3.4.1|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
+|cn|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 
 ### Bonus: How to extract appHash from the Android releases
 With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash` from an **Android** distribution of the game's binary, from any region. (i.e. `JP,EN,TW,KR,CN`)
