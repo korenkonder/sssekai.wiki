@@ -50,7 +50,7 @@ $ python -m sssekai apphash
 **NOTE:** Please read the latest `sssekai abcache -h` help text before moving on.
 
 ### Updating the metadata cache
-- **ATTENTION:** It's advised to perform the cache index update when `sssekai` is updated itself. **DO NOT** use others' cache index, **ALWAYS** prepare it on your own machine!
+- **ATTENTION:** It's advised to perform the cache index update when `sssekai` is updated itself. **DO NOT** use others' cache index, **ALWAYS** prepare it on your own machine as this could otherwise lead to arbitrary code execution.
 - AbCache by itself doesn't store (nor check) the downloaded bundles themselves. Only the asset *index* is stored.
   - https://github.com/mos9527/sssekai/issues/9 explains one of the motivations.
 - This is also needed to download and resolve asset dependencies on demand, which is not unlike how the game handles this itself.
