@@ -95,69 +95,8 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
   The mount point will then serve as a regular read-only filesystem. Again, the game files will be decrypted on the fly.
 
-  ```bash
-  /mnt/abcache » ls -altr
-  total 4
-  drwxr-xr-x 8 root    root       4096 Nov 21 20:46 ..
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 .
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 actionset
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area_image
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 area_sd
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 areaitem
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 bonds_honor
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 campaign
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 character
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 character_archive
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 comic
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 crystal_shop
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 custom_profile
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 effect_asset
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 event
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 event_story
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 exchange
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 fix_prefab
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 font
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 gacha
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 home
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 honor
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 honor_frame
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live2d
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 live_pv
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 livetalk
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 loginbonus
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 lottery_game
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 mission
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 model3d
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 movie
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 multi_room
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 music
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 paid_virtual_live
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 rank_live
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 rank_match
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 scenario
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 shader
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 share
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 sound
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 stamp
-  -rwxrwxrwx 1 mos9527 mos9527  148411 Nov 21 21:31 stamp_balloon
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 stamp_mission
-  -rwxrwxrwx 1 mos9527 mos9527   55118 Nov 21 21:31 stamp_mission_campaign_home_button_icons
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 story
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 streaming_live
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 temp
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 thumbnail
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 title_screen
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 tutorial
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 ui
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 unit
-  -rwxrwxrwx 1 mos9527 mos9527 4360943 Nov 21 21:31 unit_background
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 unit_story
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 virtual_live
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 virtual_live_booth_shop
-  drwxrwxrwx 0 mos9527 mos9527       0 Nov 21 21:31 worldmap
-  ```
+
+![image](https://github.com/user-attachments/assets/eaa42e81-ebd4-44a4-92fe-aa4a5cb8122f)
 
 ### Note on Unity Version
 
