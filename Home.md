@@ -372,6 +372,78 @@ NOTE: Assets flagged with * can be imported by [sssekai_blender_io](https://gith
 |live_pv/timeline/...|*Animation data for character, stage objects, camera, and more.|
 |streaming_live/archive|*Streaming Live (Virtual Live) recording archives, contains character motion data & shapekey expressions, and more.|
 
+## MV Data
+`sssekai mvdata [live_pv/mv_data path] [output json]` dumps the entirety of the game's `mv_data` database into a JSON.
+```bash
+sssekai mvdata live_pv/mv_data mvdata.json
+````
+The resultant file looks like this:
+```json
+[
+    {
+        "id": 1,
+        "name": "Tell Your World",
+        "characterInfos": [
+            {
+                "id": 21,
+                "headOptional": "",
+                "face": "",
+                "body": "",
+                "colorVariation": "",
+                "headOptionalColorVariation": "",
+                "prefabType": 0,
+                "isHeelOffset": 1,
+                "defaultHeelOffset": 0.0032521486282348633,
+                "motionInfo": {
+                    "motionType": 0,
+                    "uniqueCharacterIds": []
+                },
+                "musicItemInfos": [],
+                "useHairShadow": 0
+            }
+        ],
+        "stageInfo": {
+            "id": 1,
+            "overrideTexture": 0,
+            "penlightInfo": {
+                "id": 1
+            },
+            "stageDecorationInfos": [
+                {
+                    "id": 1
+                }
+            ],
+            "enableLensFlare": 0,
+            "enableWaterCaustics": 0,
+            "enableHeightFog": 0,
+            "inheritStage": 0
+        },
+        "cameraInfo": {
+            "hasCameraDecoration": 0,
+            "useSubCamera": 1,
+            "subCameraResolution": 0,
+            "isRenderManyCharacter": 0,
+            "subCameraCustomWidth": 256,
+            "subCameraCustomHeight": 128,
+            "propCameraFovType": 0,
+            "propCameraFixedFov": 1.0
+        },
+        "postEffectInfo": {
+            "enableMeshFlarePara": 1,
+            "SaturationBlurType": 0
+        },
+        "cutinInfo": {
+            "ChildIds": [],
+            "ParentId": 0
+        }
+    },
+    {
+        "id": 2,
+        "name": "ロキ",
+        "characterInfos": [
+...
+```
+
 ## Game Master Data
 **ATTENTION:** For now only `EN,JP` regions are supported since ROW (rest of the world) releases require 3rd-party authentication which are not (nor will be) implemented in this repo.
 
