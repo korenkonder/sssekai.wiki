@@ -384,8 +384,6 @@ The resultant file looks like this:
 ```
 
 ## Game Master Data
-**ATTENTION:** For now only `EN,JP` regions are supported since ROW (rest of the world) releases require 3rd-party authentication which are not (nor will be) implemented in this repo.
-
 Master data (hereby referred to as **DB**) is the game's monolithic database for states,events,etc. 
 
 - You can download the DB with the following command:
