@@ -8,6 +8,11 @@ Properly credit the original creators for any derivative work. This tool and its
 
 And as always, [update your installation](https://github.com/mos9527/sssekai?tab=readme-ov-file#installation) and read the latest help text (`sssekai -h`) before moving on.
 
+# Using the GUI instead
+Follow the main README and get your GUI release there. The GUI, feature wise, is **the same as** the CLI one.
+<img width="750" alt="image" src="https://github.com/user-attachments/assets/93e72780-5ff0-4628-9c8e-c98689338f56" />
+
+Therefore, everything shown here would apply on both interfaces.
 # In Game Assets
 
 The game loads its assets on-demand. 
