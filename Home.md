@@ -32,7 +32,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 
 |region|version|appHash|
 |-|-|-|
-|jp|5.1.0|cf3ff961-ca94-a787-1038-9a0fc8809b37|
+|jp|5.1.1|539e48e0-8f54-8e09-a0b2-1c3ecdb5b178|
 |en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 |kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
