@@ -121,6 +121,7 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 **ATTENTION:** Ensure the correct Unity version is selected for your bundle files (see section above).
 
 ### Streaming Live (RLA) segments
+**ATTENTION**: Outdated info.
 
 - `sssekai rla2json` converts what are colloquially called "**RLA**,**RTVL**" segments into JSON.
 
