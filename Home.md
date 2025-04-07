@@ -35,7 +35,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 |jp|5.2.0|4ca841be-5890-6c8e-930d-eb172f8993c3|
 |en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
-|kr|2.8.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
+|kr|3.4.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
 |cn|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 
 ### Bonus: How to extract appHash from the Android releases
