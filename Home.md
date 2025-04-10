@@ -107,13 +107,13 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 The following issues are ordered by estmiated frequencies. **Always update your `sssekai` instance first before debugging!**
 
 - HTTP `426,400` or *most* server-side errors.
- - You may have an outdated [AppHash information](#game-hashes). Pull the newest values from the latest APKs with `sssekai apphash --apk-src ...` and plug those values in. This usually only applies to JP/EN.
+  - You may have an outdated [AppHash information](#game-hashes). Pull the newest values from the latest APKs with `sssekai apphash --apk-src ...` and plug those values in. This usually only applies to JP/EN.
 
 - HTTP `400` (Expired JWT Tokens)
- - This may happen when you're using custom `--auth-credential` values (See also https://github.com/mos9527/sssekai/issues/21). Update those and check again.
+  - This may happen when you're using custom `--auth-credential` values (See also https://github.com/mos9527/sssekai/issues/21). Update those and check again.
 
 - HTTP `404`
- - Some URLs are not found - if an update to `sssekai` doesn't solve this, report it immediately.
+  - Some URLs are not found - if an update to `sssekai` doesn't solve this, report it immediately.
 
 
 ### Note on Unity Version
