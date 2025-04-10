@@ -23,7 +23,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 - **ATTENTION**: **Only** the **latest** version information are **guaranteed** to enable access the game's asset repository. Older ones *may* work, but is not offically supported.
 - You'll need the game's **version number** (i.e. `4.1.0`),  **region** (i.e. `jp`) and its **app hash** (i.e. for `jp, 4.1.0` it's `cbda2f12-c804-4163-5e11-3148631f9ab0`) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~50GB for `4.1.1`). Make sure enough is reserved since there's no free space checks in the script
-## Game Versions, Regions And Their Hashes
+## Game Hashes
 - **ATTENTION**: These values could be out-of-date. It's advised that you'd pull these values yourself. 
   - This is explained in the next section.
 
@@ -33,7 +33,7 @@ However, you can use `abcache` to download selected assets offline, instead of e
 |region|version|appHash|
 |-|-|-|
 |jp|5.2.0|4ca841be-5890-6c8e-930d-eb172f8993c3|
-|en|3.1.0|a892dc93-798e-4007-8d07-54cb13c9500a|
+|en|3.4.1|2528489c-ed3e-4454-a5a3-3ce65adc7c9a|
 |tw|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
 |kr|3.4.0|4d9acca8-553f-c3f4-398b-a678e32e7f85|
 |cn|3.4.0|a3015fe8-785f-27e1-fb8b-546a23c82c1f|
@@ -54,7 +54,7 @@ $ python -m sssekai apphash
 ## Downloading the assets
 **NOTE:** Please read the latest `sssekai abcache -h` help text before moving on.
 
-### Updating the metadata cache
+### Updating AbCahe
 - **ATTENTION:** It's advised to perform the cache index update when `sssekai` is updated itself. **DO NOT** use others' cache index, **ALWAYS** prepare it on your own machine as this could otherwise lead to arbitrary code execution.
 - AbCache by itself doesn't store (nor check) the downloaded bundles themselves. Only the asset *index* is stored.
   - https://github.com/mos9527/sssekai/issues/9 explains one of the motivations.
@@ -102,6 +102,19 @@ The downloaded bundles are **obfuscation-free**, meaning you can load them (e.g.
 
 
 ![image](https://github.com/user-attachments/assets/eaa42e81-ebd4-44a4-92fe-aa4a5cb8122f)
+
+### Debugging AbCache
+The following issues are ordered by estmiated frequencies. **Always update your `sssekai` instance first before debugging!**
+
+- HTTP `426,400` or *most* server-side errors.
+ - You may have an outdated [AppHash information](#game-hashes). Pull the newest values from the latest APKs with `sssekai apphash --apk-src ...` and plug those values in. This usually only applies to JP/EN.
+
+- HTTP `400` (Expired JWT Tokens)
+ - This may happen when you're using custom `--auth-credential` values (See also https://github.com/mos9527/sssekai/issues/21). Update those and check again.
+
+- HTTP `404`
+ - Some URLs are not found - if an update to `sssekai` doesn't solve this, report it immediately.
+
 
 ### Note on Unity Version
 
