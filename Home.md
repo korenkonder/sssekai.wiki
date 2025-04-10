@@ -10,7 +10,7 @@ And as always, [update your installation](https://github.com/mos9527/sssekai?tab
 
 # Using the GUI instead
 Follow the main README and get your GUI release there. The GUI, feature wise, is **the same as** the CLI one.
-<img width="1093" alt="image" src="https://github.com/user-attachments/assets/e00657fd-c64a-474f-9306-471145a74688" />
+![image](https://github.com/user-attachments/assets/1d13238d-6340-4348-9ee8-f644944c2682)
 
 Therefore, everything shown here would apply on both interfaces.
 # In Game Assets
