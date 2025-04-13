@@ -23,15 +23,10 @@ However, you can use `abcache` to download selected assets offline, instead of e
 - **ATTENTION**: **Only** the **latest** version information are **guaranteed** to enable access the game's asset repository. Older ones *may* work, but is not offically supported.
 - You'll need the game's **version number** (i.e. `4.1.0`),  **region** (i.e. `jp`) and its **app hash** (i.e. for `jp, 4.1.0` it's `cbda2f12-c804-4163-5e11-3148631f9ab0`) to download the assets. See the table below for details.
 - The files may take up *a lot* of storage space (e.g. it's ~50GB for `4.1.1`). Make sure enough is reserved since there's no free space checks in the script
-## Game Hashes
-You can find automatically updated AppHash values in https://github.com/mos9527/sekai-apphash. Markdown and JSON formats are available.
+## Game Hashes 
+Also known as AppHash.
 
-- JP: https://github.com/mos9527/sekai-apphash/blob/master/jp/apphash.md
-- EN: https://github.com/mos9527/sekai-apphash/blob/master/en/apphash.md
-- CN: https://github.com/mos9527/sekai-apphash/blob/master/cn/apphash.md
-- TW: https://github.com/mos9527/sekai-apphash/blob/master/tw/apphash.md
-- KR: https://github.com/mos9527/sekai-apphash/blob/master/kr/apphash.md
-
+You can find automatically updated AppHash values at https://github.com/mos9527/sekai-apphash?tab=readme-ov-file#using-apphash
 
 ### Bonus: How to extract appHash from the Android releases
 With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash` from an **Android** distribution of the game's binary, from any region. (i.e. `JP,EN,TW,KR,CN`)
