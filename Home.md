@@ -99,6 +99,9 @@ The following issues are ordered by estmiated frequencies. **Always update your 
 - HTTP `426,400` or *most* server-side errors.
   - You may have an outdated [AppHash information](#game-hashes). Pull the newest values from the latest APKs with `sssekai apphash --apk-src ...` and plug those values in. This usually only applies to JP/EN.
 
+- HTTP `403` (Forbidden)
+  - Possibly bad combinations of `app_hash, app_version` is set - or rate limited. Check both and try again.
+
 - HTTP `400` (Expired JWT Tokens)
   - This may happen when you're using custom `--auth-credential` values (See also https://github.com/mos9527/sssekai/issues/21). Update those and check again.
 
