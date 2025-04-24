@@ -102,6 +102,9 @@ The following issues are ordered by estmiated frequencies. **Always update your 
 - HTTP `400` (Expired JWT Tokens)
   - This may happen when you're using custom `--auth-credential` values (See also https://github.com/mos9527/sssekai/issues/21). Update those and check again.
 
+- HTTP `500` (Internal Server Error)
+ - Try again. If you are using proxies/VPNs, switching to another one or disabling it might help. Otherwise - report this.
+
 - HTTP `404`
   - Some URLs are not found - if an update to `sssekai` doesn't solve this, report it immediately.
 
