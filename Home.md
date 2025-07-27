@@ -285,3 +285,20 @@ sssekai abcache --app-region ... --app-version ... --app-appHash ... --dump-mast
 ```
 
 The files (in JSON format) will be stored in the specified directory, in a structure similar to https://github.com/Sekai-World/sekai-master-db-diff
+
+## IL2Cpp Metadata
+`sssekai il2cpp` provides the functionality to statically analyze game binary and produce decrypted `global-metadata.dat` **with and ONLY with JP Android releases**.
+
+```> sssekai il2cpp [metadata] [binary] [outdir]
+usage: extract il2cpp binary with deobfuscated metadata from **JP Android** releases
+
+positional arguments:
+  metadata    the global-metadata.dat file at com.sega.pjsekai/assets/bin/Data/Managed/Metadata
+  binary      libil2cpp.so at config.arm64_v8a/lib/arm64-v8a. currently this would be copied as is
+  outdir      output directory to dump the extracted metadata (as global-metadata.dat) and binary (as il2cpp.so)
+
+options:
+  -h, --help  show this help message and exit
+```
+
+The resultant files can be loaded into https://github.com/LukeFZ/Il2CppInspectorRedux/ as is.
