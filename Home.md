@@ -169,7 +169,7 @@ You will find a single, large WAV file (44100Hz, 1ch, 128kbps) located at `strea
 |-|-|
 |area_sd|[Spine2D](https://esotericsoftware.com/) model files Can be extracted with `sssekai spineextract`|
 ### CriWare Related Files
-NOTE: USM/HCA files, mainly. For the videos, these could be segmented. `sssekai usmdemux` can merge them as singular USM files for you. `ffmpeg` can handle them natively.
+NOTE: USM/HCA files, mainly. For the videos, these could be segmented. `sssekai usmdemux` can merge them as singular USM files for you. `ffmpeg` can then handle them (the exported USM files) natively.
 
 For audio tracks try exporting the assets with any Unity asset tool, then load the HCA files with [vgmstream](https://github.com/vgmstream/vgmstream)
 |Path|Purpose (Assumed)|
