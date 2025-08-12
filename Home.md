@@ -172,6 +172,9 @@ You will find a single, large WAV file (44100Hz, 1ch, 128kbps) located at `strea
 NOTE: USM/HCA files, mainly. For the videos, these could be segmented. `sssekai usmdemux` can merge them as singular USM files for you. `ffmpeg` can then handle them (the exported USM files) natively.
 
 For audio tracks try exporting the assets with any Unity asset tool, then load the HCA files with [vgmstream](https://github.com/vgmstream/vgmstream)
+
+https://github.com/mos9527/PyCriCodecsEx also provides a dependency-free (besides FFMpeg) solution for decoding and encoding these formats.
+
 |Path|Purpose (Assumed)|
 |-|-|
 |live/2dmode/original_mv|Video, Original PV/MVs for selected tracks. Can be extracted with `sssekai usmdemux`. Filenames are the MV IDs which can be queried by `mvdata`.|
