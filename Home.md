@@ -26,7 +26,9 @@ However, you can use `abcache` to download selected assets offline, instead of e
 ## Game Hashes 
 Also known as AppHash.
 
-You can find automatically updated AppHash values at https://github.com/mos9527/sekai-apphash?tab=readme-ov-file#using-apphash. Typically, only the ones  with a `production` prefix is guaranteed to work.
+You can find automatically updated AppHash values at https://github.com/mos9527/sekai-apphash?tab=readme-ov-file#using-apphash. 
+
+<mark>**Typically, only the ones with a `production` prefix is guaranteed to work.**</mark>
 
 ### Bonus: How to extract appHash from the Android releases
 With `sssekai apphash` (i.e. the `apphash` subcommand) you can automatically determine the game's version and `appHash` from an **Android** distribution of the game's binary, from any region. (i.e. `JP,EN,TW,KR,CN`)
